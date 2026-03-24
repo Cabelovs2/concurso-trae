@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Caderno do ACS</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <!-- FontAwesome para exibição de ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- FontAwesome v6 para compatibilidade com classes fa-solid -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-nD3mGevqk9NQ9dKqgqfTQbVEnYIYVv7tPzBfYwBo/0S8b4mFZbYwYyA3xkO2hwGmJQ6mQYHnQy6UO7QxgqG7VA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Supabase JS para logout -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Painel Administrativo</h1>
+    <div class="admin-actions">
+      <button id="logoutBtn" class="btn">Sair</button>
+    </div>
+  </header>
+  <script>
+    // Verifica autenticação via servidor (cookies httpOnly / Bearer)
+    window.addEventListener('DOMContentLoaded', () => {
+      fetch('/api/public-config', { credentials: 'same-origin' })
+        .then(r => r.json())
+        .then(cfg => {
+          if (cfg && cfg.disableAuth) return;
+          return fetch('/api/auth/me', { method: 'GET', credentials: 'same-origin' })
+            .then(res => {
+              if (!res.ok) {
+                window.location.href = '/login.html';
+                return null;
+              }
+              return res.json();
+            })
+            .then(me => {
+              if (!me || me.role !== 'admin') {
+                window.location.href = '/login.html';
+              }
+            })
+            .catch(() => {
+              window.location.href = '/login.html';
+            });
+        })
+        .catch(() => {
+          // Se não conseguir ler config, tenta validação direta
+          fetch('/api/auth/me', { method: 'GET', credentials: 'same-origin' })
+            .then(res => {
+              if (!res.ok) {
+                window.location.href = '/login.html';
+                return null;
+              }
+              return res.json();
+            })
+            .then(me => {
+              if (!me || me.role !== 'admin') {
+                window.location.href = '/login.html';
+              }
+            })
+            .catch(() => { window.location.href = '/login.html'; });
+        });
+    });
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (window.__logout__) { await window.__logout__(); return; }
+      try { localStorage.removeItem('sb-access-token'); } catch(_){}
+      try { localStorage.removeItem('sb-refresh-token'); } catch(_){}
+      try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }) } catch(_){}
+      window.location.replace('/login.html');
+    });
+  </script>
+  <nav class="admin-nav">
+    <a href="#" data-view="dashboard" class="active">Dashboard</a>
+    <a href="#" data-view="usuarios">Usuários</a>
+    <a href="#" data-view="conteudo">Conteúdo</a>
+    <a href="#" data-view="config">Configurações</a>
+  </nav>
+  <main id="adminMain" class="admin-main">
+    <section id="view-dashboard" class="view visible">
+      <h2>Visão Geral</h2>
+      <p>Bem-vindo ao painel admin. Esta área é totalmente separada do app público.</p>
+    </section>
+    <section id="view-usuarios" class="view">
+      <h2>Usuários</h2>
+      <div class="form-grid">
+        <div>
+          <label for="novoUsuarioEmail">Email</label>
+          <input id="novoUsuarioEmail" type="text" placeholder="usuario@exemplo.com">
+        </div>
+        <div>
+          <label for="novoUsuarioSenha">Senha (opcional)</label>
+          <input id="novoUsuarioSenha" type="password" placeholder="Deixe vazio para convite por email">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="criarUsuarioBtn" class="btn">Criar usuário</button>
+        <span id="novoUsuarioMsg" class="meta" style="margin-left:12px;"></span>
+      </div>
+    </section>
+    <section id="view-conteudo" class="view">
+      <h2>Conteúdo</h2>
+      <div class="content-subnav">
+        <button class="sub-btn active" data-subview="disciplinas">Disciplinas</button>
+        <button class="sub-btn" data-subview="questoes">Questões</button>
+        <button class="sub-btn" data-subview="noticias">Notícias</button>
+      </div>
+
+      <section id="sub-disciplinas" class="content-view visible">
+        <h3>Adicionar Assunto</h3>
+        <div class="form-actions">
+          <a class="btn" id="abrirAssuntoBtn" href="/admin/assunto.html">Adicionar Assunto</a>
+        </div>
+
+        <h3>Lista de Assuntos</h3>
+        <ul id="listaDisciplinas" class="list"></ul>
+      </section>
+
+      <section id="sub-questoes" class="content-view">
+        <h3>Adicionar Questão</h3>
+        <div class="form-actions">
+          <a class="btn" id="abrirQuestaoBtn" href="/admin/questao.html">Adicionar Questão</a>
+        </div>
+
+        <h3>Lista de Questões</h3>
+        <ul id="listaQuestoes" class="list"></ul>
+      </section>
+
+      <section id="sub-noticias" class="content-view">
+        <h3>Notícias</h3>
+        <div class="form-actions">
+          <a class="btn" id="abrirNoticiaBtn" href="/admin/noticia.html">Adicionar Notícia</a>
+        </div>
+        <h3>Lista de Notícias</h3>
+        <ul id="listaNoticias" class="list"></ul>
+      </section>
+    </section>
+    <section id="view-config" class="view">
+      <h2>Configurações</h2>
+      <p>Ajustes do painel e integrações (placeholder).</p>
+    </section>
+  </main>
+  <footer class="admin-footer">
+    <small>Admin — Caderno do ACS</small>
+  </footer>
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Auth guard (deve carregar antes dos scripts da página) -->
+  <script src="/admin/auth.js"></script>
+  <script src="/admin/admin.js"></script>
+  </body>
+</html>

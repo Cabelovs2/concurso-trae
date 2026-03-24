@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notícias - Concurso Agente de Saúde</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .home-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      display: flex; flex-direction: column; gap: .85rem;
+      border: 1px solid #ecf0f1;
+    }
+    .home-card h3 { color: #2c3e50; font-size: 1.25rem; display:flex; align-items:center; gap:.5rem; }
+    .home-card small { color: #7f8c8d; }
+    .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.5rem; }
+    .section-header h2 { margin:0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Concurso Agente de Saúde</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html"><i class="fas fa-home"></i> Início</a>
+        <a class="nav-btn active" href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a>
+        <a class="nav-btn" href="index.html#gabaritos"><i class="fas fa-list-check"></i> Gabaritos</a>
+        <a class="nav-btn" href="index.html#editais"><i class="fas fa-file-alt"></i> Editais</a>
+        <a class="nav-btn" href="planos.html"><i class="fas fa-tags"></i> Planos</a>
+        <a class="nav-btn" href="app.html"><i class="fas fa-user-shield"></i> Entrar</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="page-hero">
+        <h2><i class="fas fa-newspaper"></i> Notícias</h2>
+        <p>Acompanhe resumos das principais notícias e acesse os detalhes.</p>
+      </div>
+
+      <section class="section" style="display:block">
+        <div class="section-header">
+          <h2>Atualizações Recentes</h2>
+          <a class="btn-primary" href="index.html#editais"><i class="fas fa-file-alt"></i> Ir para Editais</a>
+        </div>
+        <p class="home-subtitle">Novidades sobre concursos de ACS e ACE.</p>
+        <div id="newsGrid" class="home-grid"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (async function(){
+      const grid = document.getElementById('newsGrid');
+      function card(n){
+        const icon = n.icon || 'fas fa-newspaper';
+        const preview = (n.contentHtml || '').replace(/<[^>]+>/g, '').slice(0, 160);
+        const a = document.createElement('article');
+        a.className = 'home-card';
+        const detailsHref = /Arcoverde/i.test(n.title || '') ? 'noticia-arcoverde-ace.html' : '#';
+        a.innerHTML = `
+          <h3><i class="${icon}"></i> ${n.title || ''}</h3>
+          ${n.description ? `<p>${n.description}</p>` : ''}
+          ${preview ? `<small>${preview}...</small>` : ''}
+          <a class="btn-secondary" href="${detailsHref}"><i class="fas fa-eye"></i> Detalhes</a>
+        `;
+        return a;
+      }
+      try {
+        const resp = await fetch('/api/news');
+        const rows = await resp.json();
+        const data = Array.isArray(rows) ? rows : [];
+        if (grid) {
+          grid.innerHTML = '';
+          data.forEach(n => grid.appendChild(card(n)));
+        }
+        if (grid && data.length === 0) {
+          grid.innerHTML = '<p>Sem notícias no momento.</p>';
+        }
+      } catch (e) {
+        if (grid) {
+          grid.innerHTML = '<p>Falha ao carregar notícias.</p>';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

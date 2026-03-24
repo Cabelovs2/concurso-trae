@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Assunto</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <!-- Opcional: FontAwesome para pré-visualização do ícone -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-nD3mGevqk9NQ9dKqgqfTQbVEnYIYVv7tPzBfYwBo/0S8b4mFZbYwYyA3xkO2hwGmJQ6mQYHnQy6UO7QxgqG7VA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Compat: FontAwesome v5 para classes 'fas' existentes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Assunto</h1>
+    <div class="admin-actions">
+      <a class="btn" href="/admin/">Voltar</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section>
+      <h2 id="assuntoHeading">Adicionar Assunto</h2>
+      <form id="assuntoForm">
+        <div class="form-grid">
+          <div>
+            <label for="assuntoTitulo">Título da disciplina</label>
+            <input type="text" id="assuntoTitulo" name="assuntoTitulo" placeholder="Ex.: Saúde da Família" required />
+          </div>
+          <div>
+            <label for="assuntoDescricao">Descrição (opcional)</label>
+            <input type="text" id="assuntoDescricao" name="assuntoDescricao" placeholder="Breve descrição" />
+          </div>
+          <div>
+            <!-- Campo de ícone removido: seleção feita pela grade abaixo -->
+          </div>
+          <div class="icon-picker">
+            <label>Selecionar ícone</label>
+            <ul id="iconGrid" class="icon-grid"></ul>
+          </div>
+          <div>
+            <label for="assuntoSectionId">Section ID (opcional)</label>
+            <input type="text" id="assuntoSectionId" name="assuntoSectionId" placeholder="Ex.: lei8080" />
+          </div>
+          
+        </div>
+        <!-- Editor de texto rico -->
+        <div class="rich-editor-block">
+          <label for="assuntoConteudo">Conteúdo detalhado (opcional)</label>
+          <div class="editor-actions">
+            <button type="button" id="editorExpandBtn" class="btn editor-expand">Expandir editor</button>
+          </div>
+          <div class="rich-editor-wrapper">
+            <div id="assuntoConteudo" class="rich-editor"></div>
+            <span class="editor-resize-handle" aria-hidden="true" title="Arraste para ajustar a largura"></span>
+            <span class="editor-resize-grip" role="button" aria-label="Arraste para ajustar a largura" title="Arraste para ajustar a largura">↔</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Salvar Assunto</button>
+          <a class="btn" href="./index.html" style="background:#1f2937;color:#e5e7eb">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <small>Admin — Caderno do ACS</small>
+  </footer>
+  <!-- Quill (Editor de texto) -->
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <style>
+    /* Garantir área alta do editor mesmo sem conteúdo */
+    .ql-container { min-height: 520px !important; }
+    .ql-container .ql-editor { min-height: 520px !important; }
+  </style>
+  <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+  <!-- Plugin: Quill Image Resize -->
+  <script src="https://cdn.jsdelivr.net/npm/quill-image-resize-module@3.0.0/image-resize.min.js"></script>
+  <!-- Supabase SDK + Auth guard -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/auth.js"></script>
+  <script src="/admin/assunto.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questões Avulsas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-core.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        if (window.__requireRole__) window.__requireRole__('user')
+      })
+    </script>
+  <style>
+    .qa-container { max-width: 900px; margin: 2rem auto; background: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .qa-header { padding: 1.5rem 2rem; border-bottom: 1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+    .qa-header h2 { margin:0; color:#2c3e50; }
+    .qa-actions { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+    .top-menu { display:flex; gap:.5rem; }
+    .qa-body { padding: 2rem; }
+    .qa-question { font-size: 1.2rem; color:#2c3e50; margin-bottom: 1.5rem; }
+    .qa-options { display: grid; gap: .8rem; }
+    .qa-option { display:flex; align-items:center; gap:.8rem; padding: .9rem 1rem; border:2px solid #e9ecef; border-radius: 10px; background:#f8f9fa; cursor:pointer; transition: all .2s ease; }
+    .qa-option:hover { background:#eef3f7; }
+    .qa-option.selected { border-color:#3498db; background:#e8f4fd; }
+    .qa-footer { padding: 1.5rem 2rem; border-top: 1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+    .qa-result { display:none; padding:.8rem 1rem; border-radius:8px; }
+    .qa-result.success { display:block; background:#d5f4e6; color:#1e8449; }
+    .qa-result.error { display:block; background:#fdecea; color:#c0392b; }
+    .btn { padding:.8rem 1.5rem; border:none; border-radius:25px; font-weight:600; cursor:pointer; }
+    .btn-primary { background: linear-gradient(135deg, #3498db, #2980b9); color:#fff; }
+    .btn-secondary { background: linear-gradient(135deg, #95a5a6, #7f8c8d); color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; font-size:1.1rem; }
+    /* Estatísticas locais */
+    .qa-stats { margin-top:1.5rem; background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.08); padding:1rem 1.25rem; }
+    .qa-stats h3 { margin:0 0 .75rem; color:#2c3e50; font-size:1.1rem; }
+    .qa-stats-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:.75rem; }
+    .qa-stat { background:#f8f9fa; border-radius:10px; padding:.75rem; text-align:center; }
+    .qa-stat .label { color:#7f8c8d; font-size:.85rem; }
+    .qa-stat .value { color:#2c3e50; font-weight:700; font-size:1.1rem; }
+    .qa-recent { margin-top:1rem; display:grid; gap:.5rem; }
+    .qa-recent-item { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #ecf0f1; border-radius:8px; padding:.5rem .75rem; }
+    .qa-recent-item .q { color:#2c3e50; font-size:.9rem; flex:1; margin-right:.75rem; }
+    .qa-recent-item .date { color:#7f8c8d; font-size:.85rem; margin-right:.75rem; }
+    .qa-recent-item .badge { border-radius:12px; padding:.2rem .6rem; font-weight:600; font-size:.85rem; }
+    .badge.ok { background:#d5f4e6; color:#27ae60; }
+    .badge.err { background:#fef9e7; color:#f39c12; }
+
+    /* Abas (Gabarito e Assuntos) */
+    .qa-tabs { display:none; margin-top:1rem; }
+    .qa-tabs.visible { display:block; }
+    .qa-tabs-bar { display:flex; gap:1rem; border-bottom:2px solid #f0ad4e; padding-bottom:.25rem; }
+    .qa-tab-btn { background:#fff; border:1px solid #e9ecef; border-bottom:none; border-radius:8px 8px 0 0; padding:.5rem .9rem; cursor:pointer; color:#2c3e50; font-weight:600; display:flex; align-items:center; gap:.5rem; }
+    .qa-tab-btn.active { color:#e67e22; box-shadow:0 -2px 0 #e67e22 inset; }
+    .qa-tabs-content { display:none; border:1px solid #e9ecef; border-radius:0 8px 8px 8px; padding:1rem; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    .qa-tabs.show-content .qa-tabs-content { display:block; }
+    .qa-tab-content { display:none; }
+    .qa-tab-content.active { display:block; }
+    .qa-gabarito h4 { margin:0 0 .5rem; color:#2c3e50; }
+    .qa-gabarito p { color:#2c3e50; margin:.25rem 0; }
+    .qa-assuntos { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .qa-chip { background:#f8f9fa; border:1px solid #ecf0f1; color:#2c3e50; padding:.25rem .6rem; border-radius:16px; font-size:.85rem; }
+
+    /* Layout: abas abaixo do botão e da mensagem */
+    .qa-footer { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; }
+    #qaResult { flex:1; }
+    #qa-tabs { flex-basis:100%; width:100%; }
+    @media (max-width: 768px) {
+      .qa-footer { flex-direction:column; }
+      #qaTabs { width:100%; }
+    }
+    /* Imagens da questão (página pública) */
+    .qa-images-toolbar { margin-bottom: .75rem; display:flex; justify-content:flex-end; }
+    .qa-images-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:.75rem; margin-bottom: 1rem; }
+    .qa-images-grid img { width:100%; height:120px; object-fit:contain; border:1px solid #e9ecef; border-radius:8px; background:#fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Curso Preparatório - Agente de Saúde</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html"><i class="fas fa-home"></i> Início</a>
+        <a class="nav-btn" href="admin/assunto.html"><i class="fas fa-book"></i> Disciplinas</a>
+        <a class="nav-btn active" href="questoes-avulsas.html"><i class="fas fa-check"></i> Questões</a>
+        <a class="nav-btn" href="index.html#perfil"><i class="fas fa-user-shield"></i> Perfil</a>
+      </nav>
+    </header>
+
+    <div class="qa-container">
+    <div class="qa-header">
+      <h2>Questões Avulsas</h2>
+      <div class="qa-actions">
+        <a href="index.html#questoes" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Voltar</a>
+      </div>
+    </div>
+    <div class="qa-body">
+      <div id="qa-images-toolbar" class="qa-images-toolbar" style="display:none;">
+        <button id="qaImagesToggleBtn" class="btn btn-secondary"><i class="fas fa-image"></i> Mostrar imagens</button>
+      </div>
+      <div id="qa-images" class="qa-images-grid" style="display:none;"></div>
+      <div class="qa-question" id="qa-question" data-qid="Q1">As primeiras fezes do recém-nascido são denominadas:</div>
+      <div class="qa-options" id="qa-options">
+        <div class="qa-option" data-key="A">Verniz caseoso</div>
+        <div class="qa-option" data-key="B">Icterícia</div>
+        <div class="qa-option" data-key="C">Cólica</div>
+        <div class="qa-option" data-key="D">Regurgitação</div>
+        <div class="qa-option" data-key="E">Mecônio</div>
+      </div>
+    </div>
+    <div class="qa-footer">
+      <button id="btnResponder" class="btn btn-primary">Responder</button>
+      <div id="qaResult" class="qa-result"></div>
+      <!-- Abas de Gabarito e Assuntos -->
+      <div id="qa-tabs" class="qa-tabs">
+        <div class="qa-tabs-bar">
+          <button class="qa-tab-btn" data-tab="gabarito"><i class="fas fa-graduation-cap"></i> Gabarito</button>
+          <button class="qa-tab-btn" data-tab="assuntos"><i class="fas fa-list"></i> Assuntos</button>
+        </div>
+        <div class="qa-tabs-content">
+          <div class="qa-tab-content qa-gabarito" data-tab-content="gabarito">
+            <h4>Resposta correta: <span id="qa-gabarito-letra">E</span></h4>
+            <p id="qa-gabarito-texto">O mecônio são as primeiras fezes do recém-nascido: escuras e pegajosas.</p>
+            <p id="qa-gabarito-status"></p>
+          </div>
+          <div class="qa-tab-content qa-assuntos" data-tab-content="assuntos">
+            <span class="qa-chip">Saúde da Criança</span>
+            <span class="qa-chip">Recém-nascido</span>
+            <span class="qa-chip">Neonatologia</span>
+            <span class="qa-chip">Mecônio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estatísticas locais da sessão de Questões Avulsas -->
+    <div class="qa-stats" id="qa-stats">
+      <h3>Estatísticas</h3>
+      <div class="qa-stats-grid">
+        <div class="qa-stat"><div class="label">Total</div><div class="value" id="qa-total">0</div></div>
+        <div class="qa-stat"><div class="label">Acertos</div><div class="value" id="qa-correct">0</div></div>
+        <div class="qa-stat"><div class="label">Erros</div><div class="value" id="qa-wrong">0</div></div>
+        <div class="qa-stat"><div class="label">Taxa</div><div class="value" id="qa-rate">0%</div></div>
+      </div>
+      <div class="qa-recent" id="qa-recent"></div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    // Imagem da questão: inicia oculta e só aparece se existir
+    (function initQuestionImages(){
+      const toolbar = document.getElementById('qa-images-toolbar');
+      const grid = document.getElementById('qa-images');
+      const btn = document.getElementById('qaImagesToggleBtn');
+      if (!toolbar || !grid || !btn) return;
+
+      function renderImages(imgs){
+        grid.innerHTML = '';
+        (imgs || []).forEach(src => {
+          const img = new Image();
+          img.src = src;
+          img.alt = 'Imagem da questão';
+          grid.appendChild(img);
+        });
+      }
+
+      function updateToolbarVisibility(imgs){
+        const has = Array.isArray(imgs) && imgs.length > 0;
+        toolbar.style.display = has ? '' : 'none';
+        grid.style.display = 'none'; // oculto por padrão
+        btn.textContent = 'Mostrar imagens';
+      }
+
+      let imgs = [];
+      try {
+        const params = new URLSearchParams(location.search);
+        const idx = params.has('idx') ? Number(params.get('idx')) : null;
+        const raw = localStorage.getItem('questionsStore');
+        const list = raw ? JSON.parse(raw) : [];
+        if (idx !== null && !Number.isNaN(idx) && list[idx]){
+          const q = list[idx];
+          if (Array.isArray(q.images)) imgs = q.images.slice(0);
+          // Opcional: atualiza enunciado se vier do store
+          const qEl = document.getElementById('qa-question');
+          if (qEl && q.pergunta) qEl.textContent = q.pergunta;
+        }
+      } catch(_){ }
+
+      renderImages(imgs);
+      updateToolbarVisibility(imgs);
+
+      btn.addEventListener('click', () => {
+        const hidden = grid.style.display === 'none';
+        if (hidden) { grid.style.display = ''; btn.textContent = 'Ocultar imagens'; }
+        else { grid.style.display = 'none'; btn.textContent = 'Mostrar imagens'; }
+      });
+    })();
+
+    let correct = 'E';
+    let gabaritoTexto = 'O mecônio são as primeiras fezes do recém-nascido: escuras e pegajosas.';
+    let selected = null;
+    const optionsEl = document.getElementById('qa-options');
+    const resultEl = document.getElementById('qaResult');
+    optionsEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.qa-option');
+      if (!item) return;
+      optionsEl.querySelectorAll('.qa-option').forEach(el => el.classList.remove('selected'));
+      item.classList.add('selected');
+      selected = item.getAttribute('data-key');
+      resultEl.className = 'qa-result';
+      resultEl.textContent = '';
+    });
+
+    // Mapeia índice -> letra (A, B, C, ... AA, AB, ...)
+    function letterFromIndex(i){
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (i < alphabet.length) return alphabet[i];
+      let n = i;
+      let result = '';
+      while (n >= 0){
+        result = alphabet[n % 26] + result;
+        n = Math.floor(n / 26) - 1;
+      }
+      return result;
+    }
+
+    // Carrega questão da API (com fallback ao localStorage) e renderiza alternativas dinamicamente
+    (async function initQuestionFromApi(){
+      const qEl = document.getElementById('qa-question');
+      try {
+        const params = new URLSearchParams(location.search);
+        const idx = params.has('idx') ? Number(params.get('idx')) : null;
+        if (qEl) qEl.textContent = 'Carregando questão...';
+        let list = [];
+        try {
+          const fn = window.__getAuthHeaders__ ? window.__getAuthHeaders__ : async function(){ return {} }
+          const authHeaders = await fn()
+          const resp = await fetch('/api/questions', { headers: Object.assign({ 'Accept': 'application/json' }, authHeaders) });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          list = await resp.json();
+        } catch (e) {
+          const raw = localStorage.getItem('questionsStore');
+          list = raw ? JSON.parse(raw) : [];
+        }
+        if (idx !== null && !Number.isNaN(idx) && list[idx]){
+          const q = list[idx];
+          if (qEl && q.pergunta) {
+            qEl.textContent = q.pergunta;
+            qEl.dataset.qid = 'Q' + (q.id ?? idx);
+          }
+          if (Array.isArray(q.alternativas) && q.alternativas.length){
+            optionsEl.innerHTML = '';
+            q.alternativas.forEach((txt, i) => {
+              const div = document.createElement('div');
+              div.className = 'qa-option';
+              div.setAttribute('data-key', letterFromIndex(i));
+              div.textContent = txt || '';
+              optionsEl.appendChild(div);
+            });
+          } else {
+            optionsEl.innerHTML = '<div style="color:#7f8c8d;">Alternativas indisponíveis para esta questão.</div>';
+          }
+          if (typeof q.corretaIndex === 'number' && Array.isArray(q.alternativas) && q.corretaIndex >= 0 && q.corretaIndex < q.alternativas.length){
+            correct = letterFromIndex(q.corretaIndex);
+          } else if (typeof q.correta === 'string') {
+            correct = (q.correta || 'E').trim().toUpperCase();
+          }
+          if (typeof q.gabaritoExplicacao === 'string' && q.gabaritoExplicacao.trim().length){
+            gabaritoTexto = q.gabaritoExplicacao.trim();
+          }
+          const chipsEl = document.querySelector('.qa-assuntos');
+          if (chipsEl){
+            const chips = [];
+            if (q.disciplina) chips.push(q.disciplina);
+            if (q.assuntoTitulo) chips.push(q.assuntoTitulo);
+            if (q.cargo) chips.push(q.cargo);
+            if (chips.length){
+              chipsEl.innerHTML = chips.map(t => `<span class="qa-chip">${t}</span>`).join('');
+            }
+          }
+        } else if (qEl) {
+          qEl.textContent = 'Nenhuma questão encontrada.';
+        }
+      } catch(_){
+        if (qEl) qEl.textContent = 'Erro ao carregar a questão.';
+      }
+    })();
+    // Helpers de estatísticas
+    function loadQaStats() {
+      const raw = localStorage.getItem('qaStats_avulsas');
+      try {
+        return raw ? JSON.parse(raw) : { total: 0, correct: 0, wrong: 0, streak: 0, recent: [], answeredQids: [] };
+      } catch (e) {
+        return { total: 0, correct: 0, wrong: 0, streak: 0, recent: [], answeredQids: [] };
+      }
+    }
+    function saveQaStats(stats) {
+      localStorage.setItem('qaStats_avulsas', JSON.stringify(stats));
+    }
+    function registerAnswer(ok) {
+      const stats = loadQaStats();
+      if (!Array.isArray(stats.answeredQids)) stats.answeredQids = [];
+      const qEl = document.getElementById('qa-question');
+      const qText = qEl?.textContent || '';
+      const qid = (qEl?.dataset && qEl.dataset.qid) ? qEl.dataset.qid : qText;
+      // Evita contabilizar novamente a mesma questão
+      if (stats.answeredQids.includes(qid)) {
+        // Apenas informa que já foi contabilizada, sem alterar os totais
+        resultEl.textContent = (resultEl.textContent || '') + ' (Já contabilizada; estatísticas mantidas)';
+        return;
+      }
+      stats.total += 1;
+      if (ok) { stats.correct += 1; stats.streak += 1; } else { stats.wrong += 1; stats.streak = 0; }
+      stats.answeredQids.push(qid);
+      stats.recent.unshift({ question: qText, ok, at: new Date().toISOString() });
+      if (stats.recent.length > 20) stats.recent.length = 20;
+      saveQaStats(stats);
+      renderLocalStats();
+    }
+    function formatDateStr(iso) {
+      const d = new Date(iso);
+      const dd = String(d.getDate()).padStart(2,'0');
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const hh = String(d.getHours()).padStart(2,'0');
+      const min = String(d.getMinutes()).padStart(2,'0');
+      return `${dd}/${mm} ${hh}:${min}`;
+    }
+    function renderLocalStats() {
+      const stats = loadQaStats();
+      const totalEl = document.getElementById('qa-total');
+      const corrEl = document.getElementById('qa-correct');
+      const wrongEl = document.getElementById('qa-wrong');
+      const rateEl = document.getElementById('qa-rate');
+      const recentEl = document.getElementById('qa-recent');
+      totalEl.textContent = String(stats.total);
+      corrEl.textContent = String(stats.correct);
+      wrongEl.textContent = String(stats.wrong);
+      const rate = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+      rateEl.textContent = `${rate}%`;
+      recentEl.innerHTML = '';
+      stats.recent.slice(0, 5).forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'qa-recent-item';
+        item.innerHTML = `<div class="q">${r.question}</div><div class="date">${formatDateStr(r.at)}</div><span class="badge ${r.ok ? 'ok' : 'err'}">${r.ok ? 'Acertou' : 'Errou'}</span>`;
+        recentEl.appendChild(item);
+      });
+    }
+
+    document.getElementById('btnResponder').addEventListener('click', () => {
+      if (!selected) {
+        resultEl.className = 'qa-result error';
+        resultEl.textContent = 'Selecione uma alternativa antes de responder.';
+        return;
+      }
+      const ok = selected === correct;
+      resultEl.className = ok ? 'qa-result success' : 'qa-result error';
+      resultEl.textContent = ok ? 'Parabéns! Você acertou!' : 'Resposta incorreta. Tente novamente.';
+      registerAnswer(ok);
+      // Exibe abas junto com a resposta
+      const tabs = document.getElementById('qa-tabs');
+      tabs.classList.add('visible');
+      tabs.classList.remove('show-content');
+      fillGabarito(ok);
+    });
+
+    // Alternância das abas
+    (function initTabs(){
+      const tabs = document.getElementById('qa-tabs');
+      const btns = tabs.querySelectorAll('.qa-tab-btn');
+      const contents = tabs.querySelectorAll('.qa-tab-content');
+      // Estado inicial: nenhum conteúdo visível e nenhum botão ativo
+      btns.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-tab');
+          btns.forEach(b => b.classList.remove('active'));
+          contents.forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          const target = tabs.querySelector(`[data-tab-content="${t}"]`);
+          if (target) target.classList.add('active');
+          tabs.classList.add('show-content');
+        });
+      });
+    })();
+
+    function fillGabarito(ok) {
+      const letraEl = document.getElementById('qa-gabarito-letra');
+      const textoEl = document.getElementById('qa-gabarito-texto');
+      const statusEl = document.getElementById('qa-gabarito-status');
+      letraEl.textContent = correct;
+      textoEl.textContent = gabaritoTexto || '';
+      statusEl.textContent = ok ? 'Você marcou corretamente.' : `Você marcou ${selected}. Revise o conceito.`;
+      statusEl.style.color = ok ? '#27ae60' : '#e74c3c';
+    }
+
+    // Renderiza estatísticas ao carregar a página
+    renderLocalStats();
+  </script>
+</body>
+</html>

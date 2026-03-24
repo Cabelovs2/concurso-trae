@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concurso Agente de Saúde - Preparação e Estudos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    /* Estilos leves específicos da home pública, reaproveitando base */
+    .home-hero {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .home-hero h2 { font-size: 2rem; margin-bottom: .5rem; }
+    .home-hero p { opacity: .9; }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .home-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      display: flex; flex-direction: column; gap: .85rem;
+      border: 1px solid #ecf0f1;
+      position: relative;
+    }
+    .home-card h3 { color: #2c3e50; font-size: 1.25rem; display:flex; align-items:center; gap:.5rem; }
+    .home-card small { color: #7f8c8d; }
+    .home-card a { align-self: stretch; }
+    .home-subtitle { color:#7f8c8d; margin-bottom: .5rem; }
+    .nav a.nav-btn { text-decoration: none; }
+
+    /* Planos e preços */
+    #planos {
+      background: linear-gradient(180deg, rgba(52,152,219,.06), rgba(255,255,255,1));
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    #planos .home-grid { gap: 2rem; }
+    #planos .home-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    #planos .home-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(0,0,0,.12); }
+    #planos .home-card .price { font-size: 1.8rem; font-weight: 700; color: #2c3e50; letter-spacing: .5px; }
+    #planos .home-card .price small { font-size: .9rem; color: #7f8c8d; font-weight: 500; margin-left: .25rem; }
+    #planos .features { list-style: none; display: flex; flex-direction: column; gap: .5rem; padding: 0; margin: .25rem 0 1rem; }
+    #planos .features li { display:flex; align-items:center; gap:.5rem; color:#2c3e50; }
+    #planos .features i { color:#27ae60; }
+    #planos .home-card .badge { position:absolute; top:1rem; right:1rem; background: linear-gradient(135deg,#f39c12,#e67e22); color:white; padding:.35rem .6rem; border-radius: 999px; font-size:.8rem; font-weight:600; display:flex; align-items:center; gap:.35rem; }
+    #planos .home-card.featured { border-color:#f39c12; box-shadow: 0 16px 36px rgba(243,156,18,.25); }
+    #planos .home-card.featured h3 i { color:#f39c12; }
+    #planos .home-card .btn-secondary, #planos .home-card .btn-primary { width:100%; justify-content:center; }
+  </style>
+  </head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Concurso Agente de Saúde</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn active" href="index.html"><i class="fas fa-home"></i> Início</a>
+        <a class="nav-btn" href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a>
+        <a class="nav-btn" href="index.html#gabaritos"><i class="fas fa-list-check"></i> Gabaritos</a>
+        <a class="nav-btn" href="index.html#editais"><i class="fas fa-file-alt"></i> Editais</a>
+        <a class="nav-btn" href="planos.html"><i class="fas fa-tags"></i> Planos</a>
+        <a class="nav-btn" href="app.html"><i class="fas fa-user-shield"></i> Entrar</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="home-hero" id="inicio">
+        <h2>Bem-vindo(a) ao Concurso Agente de Saúde</h2>
+        <p>Seu site de preparação para concursos de ACS e ACE. Acompanhe notícias, gabaritos e editais. O acesso às disciplinas, questões e perfil é exclusivo para usuários logados com plano ativo.</p>
+        <div class="action-buttons" style="margin-top:1.5rem">
+          <a class="btn-primary" href="app.html"><i class="fas fa-door-open"></i> Entrar no App</a>
+          <a class="btn-secondary" href="noticias.html"><i class="fas fa-newspaper"></i> Ver Notícias</a>
+        </div>
+      </section>
+
+      <section id="noticias" class="section active" style="display:block">
+        <div class="section-header">
+          <h2>Notícias</h2>
+          <a class="btn-primary" href="#editais"><i class="fas fa-file-alt"></i> Ir para Editais</a>
+        </div>
+        <p class="home-subtitle">Atualizações recentes sobre concursos de ACS e área da saúde.</p>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3><i class="fas fa-bullhorn"></i> Arcoverde-PE abre concurso para ACE (16 vagas)</h3>
+            <p>Concurso com 16 vagas para Agente de Combate às Endemias. Nível médio, 40h semanais, remuneração de R$ 3.036,00.</p>
+            <small>Inscrições: 24/10/2025 a 24/11/2025 • Prova: 04/01/2026</small>
+            <a class="btn-secondary" href="noticia-arcoverde-ace.html"><i class="fas fa-eye"></i> Detalhes</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-bullhorn"></i> Concurso Municipal de ACS – Inscrições abertas</h3>
+            <p>Prefeitura abre vagas para Agente Comunitário de Saúde. Período de inscrição vai de 10/11 a 25/11.</p>
+            <small>Publicado há 2 dias • Fonte: Diário Oficial</small>
+            <a class="btn-secondary" href="#">Detalhes</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-bullhorn"></i> Novo cronograma do concurso estadual</h3>
+            <p>Calendário atualizado com novas datas de prova objetiva e títulos.</p>
+            <small>Publicado há 1 dia • Fonte: Secretaria de Saúde</small>
+            <a class="btn-secondary" href="#">Detalhes</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-bullhorn"></i> Capacitação gratuita para ACS</h3>
+            <p>Instituição oferece minicurso online sobre saúde da família e territorialização.</p>
+            <small>Publicado hoje • Fonte: Instituto de Saúde</small>
+            <a class="btn-secondary" href="#">Inscrever-se</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="gabaritos" class="section" style="display:block; margin-top:2rem">
+        <div class="section-header">
+          <h2>Resultados e Gabaritos</h2>
+          <a class="btn-primary" href="#noticias"><i class="fas fa-newspaper"></i> Ver Notícias</a>
+        </div>
+        <p class="home-subtitle">Confira gabaritos oficiais e listas de aprovados.</p>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3><i class="fas fa-clipboard-check"></i> Gabarito preliminar – Concurso ACS 2024</h3>
+            <p>Documento divulgado pela banca com possibilidade de recursos até 18/11.</p>
+            <small>Atualizado há 3 horas • Fonte: Banca Organizadora</small>
+            <a class="btn-secondary" href="#">Baixar PDF</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-clipboard-check"></i> Lista de aprovados – Município X</h3>
+            <p>Resultado final e convocação para entrega de documentos.</p>
+            <small>Publicado há 4 dias • Fonte: Prefeitura Municipal</small>
+            <a class="btn-secondary" href="#">Ver Lista</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="editais" class="section" style="display:block; margin-top:2rem">
+        <div class="section-header">
+          <h2>Lançamento de Editais</h2>
+          <a class="btn-primary" href="#gabaritos"><i class="fas fa-list-check"></i> Ver Gabaritos</a>
+        </div>
+        <p class="home-subtitle">Novos editais publicados para ACS e áreas correlatas.</p>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3><i class="fas fa-file-signature"></i> Edital ACS – Região Metropolitana</h3>
+            <p>Vagas para diversos municípios. Provas previstas para dezembro.</p>
+            <small>Publicado há 5 dias • Fonte: Consórcio Regional</small>
+            <a class="btn-secondary" href="#">Baixar Edital</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-file-signature"></i> Edital de seleção simplificada</h3>
+            <p>Contratações temporárias para apoio às equipes de ESF.</p>
+            <small>Publicado ontem • Fonte: Secretaria de Saúde</small>
+            <a class="btn-secondary" href="#">Baixar Edital</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="planos" class="section" style="display:block; margin-top:2rem">
+        <div class="section-header">
+          <h2>Planos e Preços</h2>
+          <a class="btn-primary" href="app.html"><i class="fas fa-door-open"></i> Assinar e Entrar</a>
+        </div>
+        <p class="home-subtitle">Escolha o plano ideal para acessar disciplinas, questões e perfil.</p>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3><i class="fas fa-leaf"></i> Plano Básico</h3>
+            <p>Acesso a conteúdos introdutórios e algumas questões.</p>
+            <div class="price">R$ 19,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Disciplinas introdutórias</li>
+              <li><i class="fas fa-check-circle"></i> Questões selecionadas</li>
+              <li><i class="fas fa-check-circle"></i> Perfil básico</li>
+            </ul>
+            <a class="btn-secondary" href="app.html">Assinar</a>
+          </article>
+          <article class="home-card featured">
+            <span class="badge"><i class="fas fa-fire"></i> Mais popular</span>
+            <h3><i class="fas fa-star"></i> Plano Pro</h3>
+            <p>Disciplinas completas, questões ilimitadas e simulados.</p>
+            <div class="price">R$ 29,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Todas as disciplinas</li>
+              <li><i class="fas fa-check-circle"></i> Questões ilimitadas</li>
+              <li><i class="fas fa-check-circle"></i> Simulados e desempenho</li>
+            </ul>
+            <a class="btn-primary" href="app.html">Assinar</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-crown"></i> Plano Premium</h3>
+            <p>Tudo do Pro + materiais exclusivos e suporte prioritário.</p>
+            <div class="price">R$ 39,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Conteúdos exclusivos</li>
+              <li><i class="fas fa-check-circle"></i> Suporte prioritário</li>
+              <li><i class="fas fa-check-circle"></i> Acesso antecipado</li>
+            </ul>
+            <a class="btn-secondary" href="app.html">Assinar</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

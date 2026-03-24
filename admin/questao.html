@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Questão</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Layout em coluna única para o formulário de Questão */
+    #questaoForm .form-grid { grid-template-columns: 1fr; }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Questão</h1>
+    <div class="admin-actions">
+      <a class="btn" href="/admin/">Voltar</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section>
+      <h2 id="questaoHeading">Adicionar Questão</h2>
+      <form id="questaoForm">
+        <div class="form-grid">
+          <div>
+            <label for="questaoCargoSelect">Cargo</label>
+            <select id="questaoCargoSelect" name="questaoCargoSelect">
+              <option value="todos">Todos</option>
+              <option value="ACS">ACS</option>
+              <option value="ACE">ACE</option>
+            </select>
+          </div>
+          <div>
+            <label for="questaoDisciplinaSelect">Disciplina</label>
+            <select id="questaoDisciplinaSelect" name="questaoDisciplinaSelect">
+              <option value="">Selecione a disciplina</option>
+            </select>
+          </div>
+          <div>
+            <label for="questaoAssuntoSelect">Assunto</label>
+            <select id="questaoAssuntoSelect" name="questaoAssuntoSelect" disabled>
+              <option value="">Selecione o assunto</option>
+            </select>
+          </div>
+          <div class="image-upload-block">
+            <label for="questaoImagesInput">Imagens da questão (opcional)</label>
+            <div class="image-actions">
+              <input type="file" id="questaoImagesInput" accept="image/*" multiple />
+              <button type="button" id="toggleImagesBtn" class="btn" aria-expanded="true">Ocultar imagens</button>
+            </div>
+            <ul id="questaoImagesPreview" class="image-grid"></ul>
+          </div>
+          <div>
+            <label for="questaoEnunciado">Pergunta (enunciado)</label>
+            <textarea id="questaoEnunciado" name="questaoEnunciado" rows="3" placeholder="Digite o enunciado da questão" class="simple-editor"></textarea>
+          </div>
+          <div class="alternativas-block">
+            <label>Alternativas</label>
+            <div id="alternativasList" class="alternativas-list">
+              <div class="alt-item"><span class="alt-label">A</span><input type="text" placeholder="Alternativa A" /><button type="button" class="remove-alt" aria-label="Remover alternativa">Remover</button></div>
+            </div>
+            <div class="alt-actions">
+              <button type="button" id="addAltBtn" class="btn">Adicionar alternativa</button>
+            </div>
+            <div class="alt-correta-block">
+              <label for="altCorretaSelect">Alternativa correta</label>
+              <select id="altCorretaSelect"></select>
+            </div>
+            <div class="gabarito-block">
+              <label for="questaoGabaritoExplicacao">Explicação do gabarito (opcional)</label>
+              <textarea id="questaoGabaritoExplicacao" name="questaoGabaritoExplicacao" rows="3" placeholder="Explique o motivo da resposta correta ou comente as incorretas" class="simple-editor"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Salvar Questão</button>
+          <a class="btn" href="./index.html" style="background:#1f2937;color:#e5e7eb">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <small>Admin — Caderno do ACS</small>
+  </footer>
+  <style>
+    /* Editor simples (textarea) com aparência dos inputs do admin */
+    .simple-editor {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #283446;
+      background: #0b1220;
+      color: var(--text);
+      line-height: 1.4;
+      resize: vertical; /* permite aumentar se necessário */
+    }
+    /* Upload e preview de imagens */
+    .image-upload-block { grid-column: 1 / -1; }
+    .image-actions { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .image-grid { list-style:none; padding:0; margin:0; display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:8px; }
+    .image-grid li { position:relative; background:#0b1220; border:1px solid #283446; border-radius:8px; padding:8px; display:flex; align-items:center; justify-content:center; }
+    .image-grid img { max-width:100%; max-height:100px; border-radius:6px; }
+    .image-grid .remove-image { position:absolute; top:6px; right:6px; background:#1f2937; color:#e5e7eb; border:none; border-radius:6px; cursor:pointer; font-size:12px; padding:4px 6px; }
+    /* Alternativas */
+    .alternativas-block { grid-column: 1 / -1; }
+    .alternativas-block > label { display:block; margin:8px 0 6px; font-weight:600; }
+    .alternativas-list { display:grid; grid-template-columns: 1fr; gap:8px; }
+    .alt-item { display:flex; align-items:center; gap:8px; }
+    .alt-label { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:#1f2937; color:#e5e7eb; font-weight:600; }
+    .alt-item input[type="text"] { flex:1; width:100%; padding:8px 10px; border-radius:8px; border:1px solid #283446; background:#0b1220; color:var(--text); }
+    .alt-item .remove-alt { background:#1f2937; color:#e5e7eb; border:none; border-radius:6px; cursor:pointer; padding:6px 8px; }
+    .alt-actions { margin-top:8px; }
+    .alt-correta-block { margin-top:8px; }
+    .alt-correta-block > label { display:block; margin:8px 0 6px; font-weight:600; }
+    #altCorretaSelect { width:100%; padding:8px 10px; border-radius:8px; border:1px solid #283446; background:#0b1220; color:var(--text); }
+    /* Seletor de cargo com estilo do tema */
+    #questaoCargoSelect { width:100%; max-width:360px; display:inline-block; padding:8px 10px; border-radius:8px; border:1px solid #283446; background:#0b1220; color:var(--text); }
+    /* Deixar Disciplina e Assunto com o mesmo estilo do Cargo */
+    #questaoDisciplinaSelect, #questaoAssuntoSelect { width:100%; max-width:360px; display:inline-block; padding:8px 10px; border-radius:8px; border:1px solid #283446; background:#0b1220; color:var(--text); }
+    /* Explicação do gabarito */
+    .gabarito-block { margin-top:8px; }
+  </style>
+  <!-- Supabase SDK + Auth guard -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/auth.js"></script>
+  <script src="/admin/questao.js"></script>
+</body>
+</html>

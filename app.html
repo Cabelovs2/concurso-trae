@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Preparatório - Agente de Saúde</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-core.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        if (window.__requireRole__) window.__requireRole__('user');
+        var b = document.getElementById('logoutAppBtn');
+        if (b) b.addEventListener('click', async function(){
+          if (window.__logout__) await window.__logout__();
+          location.href = '/login.html';
+        });
+      });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Curso Preparatório - Agente de Saúde</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    Início
+                </button>
+                <button class="nav-btn" data-section="disciplinas">
+                    <i class="fas fa-book"></i>
+                    Disciplinas
+                </button>
+                <button class="nav-btn" data-section="questoes">
+                    <i class="fas fa-check"></i>
+                    Questões
+                </button>
+                <button class="nav-btn" data-section="perfil">
+                    <i class="fas fa-user-shield"></i>
+                    Perfil
+                </button>
+          <button class="nav-btn" id="logoutAppBtn">
+            <i class="fas fa-sign-out-alt"></i>
+            Sair
+          </button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="welcome-block">
+                    <h2>Bem-vindo de volta, Maria!</h2>
+                    <p>Continue de onde parou ou explore novos conteúdos.</p>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn primary">
+                            <i class="fas fa-play"></i>
+                            Continuar estudando
+                        </button>
+                        <button class="action-btn secondary">
+                            <i class="fas fa-check"></i>
+                            Praticar questões
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Seu Progresso</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-respondidas">0</h3>
+                                <p>Questões Respondidas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="stat-taxaacerto">0%</h3>
+                                <p>Taxa de Acertos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>00h</h3>
+                                <p>Tempo de Estudo</p>
+                                <small>Nos últimos 7 dias</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h3>Atividades Recentes</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-check"></i>
+                            <span>Simulado de Saúde Pública concluído - 85% de acertos</span>
+                            <time>Há 1 hora</time>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-book-open"></i>
+                            <span>Capítulo "Vigilância Epidemiológica" estudado</span>
+                            <time>Há 3 horas</time>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-check"></i>
+                            <span>15 questões de Atenção Básica respondidas</span>
+                            <time>Há 5 horas</time>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Meta diária de estudos atingida!</span>
+                            <time>Ontem</time>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-play"></i>
+                            <span>Videoaula "Territorialização" assistida</span>
+                            <time>Ontem</time>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disciplinas Section -->
+            <section id="disciplinas" class="section">
+                <div class="section-header">
+                    <h2>Disciplinas do Curso</h2>
+                    <p>Explore o conteúdo organizado por disciplinas</p>
+                </div>
+                
+                <div class="subjects-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="subject-info">
+                            <h3>Lei 8080/90</h3>
+                            <p>Lei Orgânica da Saúde - SUS</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0% concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="subject-info">
+                            <h3>Saúde Pública</h3>
+                            <p>Princípios e diretrizes do SUS</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">75% concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="subject-info">
+                            <h3>Atenção Básica</h3>
+                            <p>Estratégia Saúde da Família</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span class="progress-text">60% concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="subject-info">
+                            <h3>Vigilância em Saúde</h3>
+                            <p>Epidemiologia e prevenção</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <span class="progress-text">40% concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="subject-info">
+                            <h3>Trabalho em Equipe</h3>
+                            <p>Comunicação e liderança</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="progress-text">30% concluído</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lei 8080 Section -->
+            <section id="lei8080" class="section">
+                <div class="section-header">
+                    <button class="back-btn" onclick="goBackToDisciplinas()">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar para Disciplinas
+                    </button>
+                    <h2>Lei 8080/90 - Lei Orgânica da Saúde</h2>
+                    <p>Fundamentos legais do Sistema Único de Saúde</p>
+                </div>
+                
+                <div class="law-content">
+                    <div class="law-chapter">
+                        <h3><i class="fas fa-gavel"></i> Princípios Fundamentais do SUS</h3>
+                        <div class="law-topics">
+                            <div class="topic-item">
+                                <h4>Universalidade</h4>
+                                <p>Acesso universal e igualitário às ações e serviços de saúde</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Integralidade</h4>
+                                <p>Conjunto articulado de ações e serviços preventivos e curativos</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Equidade</h4>
+                                <p>Igualdade da assistência à saúde, sem preconceitos ou privilégios</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="law-chapter">
+                        <h3><i class="fas fa-sitemap"></i> Diretrizes Organizacionais</h3>
+                        <div class="law-topics">
+                            <div class="topic-item">
+                                <h4>Descentralização</h4>
+                                <p>Direção única em cada esfera de governo</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Regionalização e Hierarquização</h4>
+                                <p>Organização dos serviços em níveis de complexidade crescente</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Participação da Comunidade</h4>
+                                <p>Controle social através dos conselhos de saúde</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="law-chapter">
+                        <h3><i class="fas fa-users-cog"></i> Competências e Atribuições</h3>
+                        <div class="law-topics">
+                            <div class="topic-item">
+                                <h4>União</h4>
+                                <p>Formulação de políticas nacionais e coordenação do sistema</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Estados</h4>
+                                <p>Coordenação e planejamento da rede regionalizada</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Municípios</h4>
+                                <p>Execução dos serviços de saúde em seu território</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="law-chapter">
+                        <h3><i class="fas fa-dollar-sign"></i> Financiamento</h3>
+                        <div class="law-topics">
+                            <div class="topic-item">
+                                <h4>Recursos da União</h4>
+                                <p>Orçamento da seguridade social e outras fontes</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Recursos dos Estados</h4>
+                                <p>Mínimo de 12% da receita de impostos</p>
+                            </div>
+                            <div class="topic-item">
+                                <h4>Recursos dos Municípios</h4>
+                                <p>Mínimo de 15% da receita de impostos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="law-actions">
+                    <button class="btn-primary">
+                        <i class="fas fa-play"></i>
+                        Iniciar Estudo
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-question"></i>
+                        Questões sobre Lei 8080
+                    </button>
+                </div>
+            </section>
+
+            <!-- Questões Section -->
+            <section id="questoes" class="section">
+                <div class="section-header">
+                    <h2>Banco de Questões</h2>
+                    <p>Pratique com questões de concursos anteriores</p>
+                </div>
+                
+                <div class="quiz-options">
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <div class="quiz-info">
+                            <h3>Simulado Geral</h3>
+                            <p>50 questões mistas</p>
+                            <button class="btn-primary">Iniciar Simulado</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="quiz-info">
+                            <h3>Por Disciplina</h3>
+                            <p>Questões específicas</p>
+                            <button class="btn-primary">Escolher Disciplina</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="quiz-info">
+                            <h3>Questões Avulsas</h3>
+                            <p>Selecione questões unitárias para prática rápida</p>
+                            <a class="btn-primary" href="questoes-avulsas.html">Começar</a>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-card">
+                        <div class="quiz-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="quiz-info">
+                            <h3>Questões Rápidas</h3>
+                            <p>10 questões em 15 min</p>
+                            <button class="btn-primary">Começar Agora</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-quizzes">
+                    <h3>Últimos Resultados</h3>
+                    <div id="recent-results"></div>
+                </div>
+            </section>
+
+            <!-- Perfil Section -->
+            <section id="perfil" class="section">
+                <div class="section-header">
+                    <h2>Perfil</h2>
+                    <p>Informações do usuário e progresso</p>
+                </div>
+
+                <div class="profile-top" style="margin-bottom:1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                    <div class="profile-card" style="background:#f8f9fa; border-radius:12px; padding:1rem; display:flex; align-items:center; gap:1rem;">
+                        <i class="fas fa-user-circle" style="font-size:3rem; color:#3498db;"></i>
+                        <div>
+                            <h3 style="margin:0;">Maria</h3>
+                            <p style="margin:.25rem 0; color:#7f8c8d;">Estudante</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="perfil-respondidas">0</h3>
+                            <p>Questões Respondidas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="perfil-taxaacerto">0%</h3>
+                            <p>Taxa de Acertos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="perfil-capitulos-lidos">0</h3>
+                            <p>Capítulos Lidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="perfil-progresso-medio">0%</h3>
+                            <p>Progresso Médio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activities" style="margin-top:1rem;">
+                    <h3>Atividades Recentes</h3>
+                    <div id="perfil-recent-results"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

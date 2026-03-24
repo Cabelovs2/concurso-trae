@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prefeitura de Arcoverde-PE — Concurso ACE</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    .article {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    }
+    .article h1 { color:#2c3e50; font-size:1.8rem; margin-bottom:.5rem; }
+    .article .meta { color:#7f8c8d; margin-bottom:1rem; }
+    .article h2 { color:#2c3e50; font-size:1.3rem; margin-top:1.25rem; margin-bottom:.5rem; }
+    .article p { color:#333; line-height:1.7; margin-bottom:.75rem; }
+    .article .btns { display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap; }
+    
+    /* Estilos para comentários */
+    .comments-section {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-left: 5px solid #3498db;
+    }
+    .comments-section h2 {
+      color: #2c3e50;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comment {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .comment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .comment-info h4 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1rem;
+    }
+    .comment-info small {
+      color: #7f8c8d;
+      font-size: 0.85rem;
+    }
+    .comment-text {
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+    .comment-actions {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+    .comment-action {
+      color: #7f8c8d;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.3s;
+    }
+    .comment-action:hover {
+      color: #3498db;
+    }
+    
+     /* Formulário de comentários */
+     .comment-form {
+       background: white;
+       border-radius: 10px;
+       padding: 1.5rem;
+       margin-top: 1.5rem;
+       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+     }
+     .comment-form h3 {
+       color: #2c3e50;
+       margin-bottom: 1rem;
+       font-size: 1.2rem;
+     }
+     .comment-user-info {
+       display: none;
+       align-items: center;
+       gap: 0.5rem;
+       background: #ecf6ff;
+       border-left: 5px solid #3498db;
+       padding: 0.75rem 1rem;
+       border-radius: 8px;
+       color: #2c3e50;
+       margin-bottom: 1rem;
+     }
+     .comment-auth-guard {
+       display: none;
+       background: #fff3cd;
+       border-left: 5px solid #f0ad4e;
+       color: #8a6d3b;
+       padding: 1rem;
+       border-radius: 8px;
+       margin-bottom: 1rem;
+     }
+     .auth-btn {
+       background: #3498db;
+       color: #fff;
+       border: none;
+       padding: 0.6rem 1rem;
+       border-radius: 8px;
+       cursor: pointer;
+       margin-top: 0.5rem;
+       display: inline-flex;
+       align-items: center;
+       gap: 0.4rem;
+       text-decoration: none;
+     }
+     .auth-btn:hover { background: #2980b9; }
+     .form-group {
+       margin-bottom: 1rem;
+     }
+     .form-group label {
+       display: block;
+      color: #2c3e50;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .comment-submit {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comment-submit:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Concurso Agente de Saúde</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html"><i class="fas fa-home"></i> Início</a>
+        <a class="nav-btn active" href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a>
+        <a class="nav-btn" href="index.html#gabaritos"><i class="fas fa-list-check"></i> Gabaritos</a>
+        <a class="nav-btn" href="index.html#editais"><i class="fas fa-file-alt"></i> Editais</a>
+        <a class="nav-btn" href="planos.html"><i class="fas fa-tags"></i> Planos</a>
+        <a class="nav-btn" href="app.html"><i class="fas fa-user-shield"></i> Entrar</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="article">
+        <h1>Prefeitura de Arcoverde - PE divulga novo Concurso Público para Agente de Combate às Endemias</h1>
+        <p class="meta">Publicado em outubro de 2025 • Fonte: Prefeitura de Arcoverde / Igeduc Concursos</p>
+
+        <p>No estado de Pernambuco, a Prefeitura de Arcoverde divulga a realização de um novo Concurso Público, com o objetivo de preencher <strong>16 vagas</strong> para o cargo de <strong>Agente de Combate às Endemias (ACE)</strong>.</p>
+        <p>Para concorrer a uma das oportunidades é necessário que o candidato tenha <strong>nível médio</strong>.</p>
+        <p>Ao serem admitidos, os profissionais deverão cumprir jornadas de <strong>40 horas semanais</strong> e contarão com remuneração de <strong>R$ 3.036,00</strong>.</p>
+
+        <h2>Inscrição e classificação</h2>
+        <p>Os interessados poderão se inscrever no período de <strong>24 de outubro de 2025</strong> a <strong>24 de novembro de 2025</strong>, pelo site <strong>Igeduc Concursos</strong>, com taxa de <strong>R$ 115,00</strong>.</p>
+        <p>A classificação dos candidatos será realizada por meio de <strong>prova objetiva</strong> (no dia <strong>4 de janeiro de 2026</strong>), de <strong>avaliação de títulos</strong> e de <strong>curso de formação inicial</strong>.</p>
+
+        <h2>Vigência</h2>
+        <p>O prazo de validade deste concurso público será de <strong>dois anos</strong>, prorrogável uma vez, por igual período, a critério da Prefeitura Municipal.</p>
+
+        <p>Mais detalhes podem ser encontrados no <strong>edital completo</strong>, disponível em anexo.</p>
+
+        <div class="btns">
+          <a class="btn-secondary" href="#"><i class="fas fa-file-pdf"></i> Baixar Edital (anexo)</a>
+          <a class="btn-primary" href="noticias.html"><i class="fas fa-arrow-left"></i> Voltar para Notícias</a>
+        </div>
+      </div>
+
+      <!-- Seção de Comentários -->
+      <div class="comments-section">
+        <h2><i class="fas fa-comments"></i> Comentários dos Usuários</h2>
+        
+        <!-- Comentários existentes -->
+        <div class="comment">
+          <div class="comment-header">
+            <div class="comment-avatar">M</div>
+            <div class="comment-info">
+              <h4>Maria Silva</h4>
+              <small>Há 2 horas</small>
+            </div>
+          </div>
+          <div class="comment-text">
+            Ótima oportunidade! Estou me preparando há meses para concursos de ACE. O salário está bem atrativo e a carga horária é boa. Alguém sabe se há algum material específico recomendado para este concurso?
+          </div>
+          <div class="comment-actions">
+            <a href="#" class="comment-action"><i class="fas fa-thumbs-up"></i> Curtir (5)</a>
+            <a href="#" class="comment-action"><i class="fas fa-reply"></i> Responder</a>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-header">
+            <div class="comment-avatar">J</div>
+            <div class="comment-info">
+              <h4>João Santos</h4>
+              <small>Há 4 horas</small>
+            </div>
+          </div>
+          <div class="comment-text">
+            Pessoal, consegui algumas informações sobre a banca Igeduc. Eles costumam cobrar muito conhecimento específico sobre saúde pública e legislação do SUS. Vale a pena focar nesses temas!
+          </div>
+          <div class="comment-actions">
+            <a href="#" class="comment-action"><i class="fas fa-thumbs-up"></i> Curtir (12)</a>
+            <a href="#" class="comment-action"><i class="fas fa-reply"></i> Responder</a>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-header">
+            <div class="comment-avatar">A</div>
+            <div class="comment-info">
+              <h4>Ana Costa</h4>
+              <small>Há 6 horas</small>
+            </div>
+          </div>
+          <div class="comment-text">
+            Alguém tem informações sobre como é a prova prática do curso de formação inicial? É a primeira vez que vejo essa etapa em um concurso de ACE.
+          </div>
+          <div class="comment-actions">
+            <a href="#" class="comment-action"><i class="fas fa-thumbs-up"></i> Curtir (3)</a>
+            <a href="#" class="comment-action"><i class="fas fa-reply"></i> Responder</a>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-header">
+            <div class="comment-avatar">R</div>
+            <div class="comment-info">
+              <h4>Roberto Lima</h4>
+              <small>Há 1 dia</small>
+            </div>
+          </div>
+          <div class="comment-text">
+            Excelente notícia! Arcoverde é uma cidade em crescimento e a área da saúde sempre precisa de profissionais qualificados. Boa sorte a todos os candidatos! 💪
+          </div>
+          <div class="comment-actions">
+            <a href="#" class="comment-action"><i class="fas fa-thumbs-up"></i> Curtir (8)</a>
+            <a href="#" class="comment-action"><i class="fas fa-reply"></i> Responder</a>
+          </div>
+        </div>
+
+        <!-- Formulário para novo comentário -->
+         <div class="comment-form">
+           <h3><i class="fas fa-edit"></i> Deixe seu comentário</h3>
+           <div id="comment-user-info" class="comment-user-info">
+             <i class="fas fa-user-check"></i>
+             <span>Você está comentando como <strong></strong></span>
+           </div>
+           <div id="comment-auth-guard" class="comment-auth-guard">
+             <p>Para comentar, você precisa estar logado.</p>
+             <a href="app.html" class="auth-btn"><i class="fas fa-sign-in-alt"></i> Entrar</a>
+           </div>
+           <form>
+             <div class="form-group">
+               <label for="comment-name">Nome:</label>
+               <input type="text" id="comment-name" name="name" placeholder="Digite seu nome" required>
+             </div>
+             <div class="form-group">
+               <label for="comment-email">E-mail:</label>
+               <input type="email" id="comment-email" name="email" placeholder="Digite seu e-mail" required>
+             </div>
+             <div class="form-group">
+               <label for="comment-text">Comentário:</label>
+               <textarea id="comment-text" name="comment" placeholder="Compartilhe sua opinião, dúvidas ou experiências sobre este concurso..." required></textarea>
+             </div>
+             <button type="submit" class="comment-submit">
+               <i class="fas fa-paper-plane"></i>
+               Publicar Comentário
+             </button>
+           </form>
+         </div>
+       </div>
+      
+      <script>
+        (function(){
+          const form = document.querySelector('.comment-form form');
+          const nameInput = document.getElementById('comment-name');
+          const emailInput = document.getElementById('comment-email');
+          const textarea = document.getElementById('comment-text');
+          const submitBtn = document.querySelector('.comment-submit');
+          const authGuard = document.getElementById('comment-auth-guard');
+          const userInfo = document.getElementById('comment-user-info');
+
+          function getUserFromStorage(){
+            const keys = ['currentUser','user','appUser'];
+            for (const key of keys){
+              const raw = localStorage.getItem(key);
+              if (!raw) continue;
+              try {
+                const obj = JSON.parse(raw);
+                const name = obj?.name || obj?.nome || obj?.displayName;
+                const email = obj?.email || obj?.mail;
+                if (name && email) return { name, email };
+              } catch(e) {}
+            }
+            const name = localStorage.getItem('userName') || localStorage.getItem('nomeUsuario');
+            const email = localStorage.getItem('userEmail') || localStorage.getItem('emailUsuario');
+            if (name && email) return { name, email };
+            return null;
+          }
+
+          const user = getUserFromStorage();
+          if (user){
+            // Mostrar info do usuário e ocultar campos de nome/e-mail
+            if (userInfo){
+              userInfo.querySelector('strong').textContent = `${user.name} (${user.email})`;
+              userInfo.style.display = 'flex';
+            }
+            if (nameInput){ nameInput.value = user.name; nameInput.disabled = true; nameInput.parentElement.style.display = 'none'; }
+            if (emailInput){ emailInput.value = user.email; emailInput.disabled = true; emailInput.parentElement.style.display = 'none'; }
+            if (authGuard) authGuard.remove();
+            if (submitBtn) submitBtn.disabled = false;
+            if (textarea) textarea.disabled = false;
+          } else {
+            // Bloquear envio e sugerir login
+            if (submitBtn) submitBtn.disabled = true;
+            if (textarea) textarea.disabled = true;
+            if (authGuard){ authGuard.style.display = 'block'; }
+            if (form){ form.addEventListener('submit', function(e){ e.preventDefault(); }); }
+          }
+        })();
+      </script>
+     </main>
+   </div>
+
+ </body>
+ </html>

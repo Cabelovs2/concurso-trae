@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Notícia</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Notícia</h1>
+    <div class="admin-actions">
+      <a class="btn" href="/admin/">Voltar</a>
+    </div>
+  </header>
+  <main class="admin-main">
+    <section>
+      <h2 id="noticiaHeading">Adicionar Notícia</h2>
+      <form id="noticiaForm">
+        <div class="form-grid">
+          <div>
+            <label for="noticiaTitulo">Título</label>
+            <input type="text" id="noticiaTitulo" name="noticiaTitulo" placeholder="Título da notícia" required />
+          </div>
+          <div>
+            <label for="noticiaDescricao">Descrição (opcional)</label>
+            <input type="text" id="noticiaDescricao" name="noticiaDescricao" placeholder="Breve descrição" />
+          </div>
+          <div class="icon-picker">
+            <label>Selecionar ícone</label>
+            <ul id="iconGrid" class="icon-grid"></ul>
+          </div>
+        </div>
+        <div class="rich-editor-block">
+          <label for="noticiaConteudo">Conteúdo detalhado</label>
+          <div class="editor-actions">
+            <button type="button" id="editorExpandBtn" class="btn editor-expand">Expandir editor</button>
+          </div>
+          <div class="rich-editor-wrapper">
+            <div id="noticiaConteudo" class="rich-editor"></div>
+            <span class="editor-resize-handle" aria-hidden="true" title="Arraste para ajustar a largura"></span>
+            <span class="editor-resize-grip" role="button" aria-label="Arraste para ajustar a largura" title="Arraste para ajustar a largura">↔</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Salvar Notícia</button>
+          <a class="btn" href="./index.html" style="background:#1f2937;color:#e5e7eb">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="admin-footer">
+    <small>Admin — Caderno do ACS</small>
+  </footer>
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <style>
+    .ql-container { min-height: 520px !important; }
+    .ql-container .ql-editor { min-height: 520px !important; }
+  </style>
+  <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill-image-resize-module@3.0.0/image-resize.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/auth.js"></script>
+  <script src="/admin/noticia.js"></script>
+</body>
+</html>

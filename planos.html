@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concurso Agente de Saúde – Planos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .home-card { background: white; border-radius: 16px; padding: 1.75rem; box-shadow: 0 8px 24px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:.85rem; border:1px solid #ecf0f1; position:relative; }
+    .home-card h3 { color:#2c3e50; font-size:1.25rem; display:flex; align-items:center; gap:.5rem; }
+    .home-card small { color:#7f8c8d; }
+    .home-subtitle { color:#7f8c8d; margin-bottom:.5rem; }
+    .nav a.nav-btn { text-decoration:none; }
+
+    #planos { background: linear-gradient(180deg, rgba(52,152,219,.06), rgba(255,255,255,1)); border-radius: 20px; padding: 2rem; }
+    #planos .home-grid { gap: 2rem; }
+    #planos .home-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    #planos .home-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(0,0,0,.12); }
+    #planos .price { font-size: 1.8rem; font-weight: 700; color: #2c3e50; letter-spacing: .5px; }
+    #planos .price small { font-size: .9rem; color: #7f8c8d; font-weight: 500; margin-left: .25rem; }
+    #planos .features { list-style: none; display: flex; flex-direction: column; gap: .5rem; padding: 0; margin: .25rem 0 1rem; }
+    #planos .features li { display:flex; align-items:center; gap:.5rem; color:#2c3e50; }
+    #planos .features i { color:#27ae60; }
+    #planos .badge { position:absolute; top:1rem; right:1rem; background: linear-gradient(135deg,#f39c12,#e67e22); color:white; padding:.35rem .6rem; border-radius: 999px; font-size:.8rem; font-weight:600; display:flex; align-items:center; gap:.35rem; }
+    #planos .featured { border-color:#f39c12; box-shadow: 0 16px 36px rgba(243,156,18,.25); }
+    #planos .featured h3 i { color:#f39c12; }
+    #planos .home-card .btn-secondary, #planos .home-card .btn-primary { width:100%; justify-content:center; align-self:stretch; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Concurso Agente de Saúde</h1>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html"><i class="fas fa-home"></i> Início</a>
+        <a class="nav-btn" href="index.html#noticias"><i class="fas fa-newspaper"></i> Notícias</a>
+        <a class="nav-btn" href="index.html#gabaritos"><i class="fas fa-list-check"></i> Gabaritos</a>
+        <a class="nav-btn" href="index.html#editais"><i class="fas fa-file-alt"></i> Editais</a>
+        <a class="nav-btn active" href="planos.html"><i class="fas fa-tags"></i> Planos</a>
+        <a class="nav-btn" href="app.html"><i class="fas fa-user-shield"></i> Entrar</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section id="planos" class="section active" style="display:block">
+        <div class="section-header">
+          <h2>Planos e Preços</h2>
+          <a class="btn-primary" href="app.html"><i class="fas fa-door-open"></i> Assinar e Entrar</a>
+        </div>
+        <p class="home-subtitle">Escolha o plano ideal para acessar disciplinas, questões e perfil.</p>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3><i class="fas fa-leaf"></i> Plano Básico</h3>
+            <p>Acesso a conteúdos introdutórios e algumas questões.</p>
+            <div class="price">R$ 19,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Disciplinas introdutórias</li>
+              <li><i class="fas fa-check-circle"></i> Questões selecionadas</li>
+              <li><i class="fas fa-check-circle"></i> Perfil básico</li>
+            </ul>
+            <a class="btn-secondary" href="app.html">Assinar</a>
+          </article>
+          <article class="home-card featured">
+            <span class="badge"><i class="fas fa-fire"></i> Mais popular</span>
+            <h3><i class="fas fa-star"></i> Plano Pro</h3>
+            <p>Disciplinas completas, questões ilimitadas e simulados.</p>
+            <div class="price">R$ 29,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Todas as disciplinas</li>
+              <li><i class="fas fa-check-circle"></i> Questões ilimitadas</li>
+              <li><i class="fas fa-check-circle"></i> Simulados e desempenho</li>
+            </ul>
+            <a class="btn-primary" href="app.html">Assinar</a>
+          </article>
+          <article class="home-card">
+            <h3><i class="fas fa-crown"></i> Plano Premium</h3>
+            <p>Tudo do Pro + materiais exclusivos e suporte prioritário.</p>
+            <div class="price">R$ 39,90 <small>/ mês</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Conteúdos exclusivos</li>
+              <li><i class="fas fa-check-circle"></i> Suporte prioritário</li>
+              <li><i class="fas fa-check-circle"></i> Acesso antecipado</li>
+            </ul>
+            <a class="btn-secondary" href="app.html">Assinar</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
